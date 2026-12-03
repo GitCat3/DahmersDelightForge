@@ -1,8 +1,13 @@
 package me.give_me_moneyz.dahmersdelightforge;
 
 import com.mojang.logging.LogUtils;
+import me.give_me_moneyz.dahmersdelightforge.registry.ModCreativeTab;
+import me.give_me_moneyz.dahmersdelightforge.registry.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -38,8 +43,14 @@ public class DahmersDelightForge {
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    public static final TagKey<Item> HUMAN_MEAT_KNIVES_ITAG = TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), new ResourceLocation(MODID, "human_meat_knives"));
+    public static final TagKey<EntityType<?>> HUMAN_ENTITIES_ETAG = TagKey.create(ForgeRegistries.ENTITY_TYPES.getRegistryKey(), new ResourceLocation(MODID, "human_entities"));
+
     public DahmersDelightForge() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTab.REGISTRAR.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);

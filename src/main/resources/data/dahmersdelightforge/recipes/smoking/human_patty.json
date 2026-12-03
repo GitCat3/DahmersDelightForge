@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "",
+  "group": "",
+  "show_notification": false,
+  "ingredient": {
+    "item": "dahmersdelightforge:minced_human"
+  },
+  "result": "dahmersdelightforge:human_patty",
+  "experience": 5,
+  "cookingtime": 100
+}

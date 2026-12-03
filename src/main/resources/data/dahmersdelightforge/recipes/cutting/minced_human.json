@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "dahmersdelightforge:raw_human_meat"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "dahmersdelightforge:minced_human"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}
